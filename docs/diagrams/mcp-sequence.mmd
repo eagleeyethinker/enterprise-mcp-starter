@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant User
+    participant Host as AI Host
+    participant LLM
+    participant MCP as MCP Server
+    participant SYS as Enterprise System
+
+    User->>Host: Resolve refund issue for customer 1001
+    Host->>LLM: Decide next tool call
+    LLM-->>Host: Call get_customer_profile
+    Host->>MCP: Invoke tool
+    MCP->>SYS: Fetch customer data
+    SYS-->>MCP: Return profile
+    MCP-->>Host: Tool result
+    Host->>LLM: Tool result
+    LLM-->>Host: Call approve_refund
+    Host->>MCP: Invoke tool
+    MCP->>SYS: Execute refund workflow
+    SYS-->>MCP: Confirmation
+    MCP-->>Host: Tool result
+    Host-->>User: Refund approved and case updated

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "enterprise-mcp-starter": {
+      "command": "python",
+      "args": ["-m", "server.mcp_stdio_server"]
+    }
+  }
+}

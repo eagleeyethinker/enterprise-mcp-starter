@@ -1,0 +1,11 @@
+flowchart LR
+    U[User or App] --> H[AI Host or Agent Runtime]
+    H --> L[LLM]
+    H --> M[MCP Server Layer]
+    P[Policy Auth Audit] --> M
+    O[Logs Metrics Traces] --> M
+    M --> CRM[CRM]
+    M --> ERP[ERP]
+    M --> TKT[Ticketing]
+    M --> OBS[Observability]
+    M --> DOC[Knowledge Systems]
